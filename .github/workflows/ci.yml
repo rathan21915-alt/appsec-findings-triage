@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Demo report
+        run: |
+          findings-triage --assets samples/assets.json \
+            --input sarif:samples/semgrep.sarif:payments-api \
+            --input zap:samples/zap.json:payments-api \
+            --input pip-audit:samples/pip-audit.json:payments-api \
+            --markdown triage-report.md
+          cat triage-report.md >> "$GITHUB_STEP_SUMMARY"
