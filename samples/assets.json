@@ -1,0 +1,6 @@
+{
+  "assets": [
+    {"name": "payments-api", "criticality": "tier1", "internet_facing": true, "handles_sensitive_data": true},
+    {"name": "internal-reporting", "criticality": "tier3", "internet_facing": false, "handles_sensitive_data": false}
+  ]
+}

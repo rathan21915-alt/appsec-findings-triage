@@ -1,0 +1,12 @@
+{
+  "@programName": "ZAP",
+  "site": [{
+    "@name": "https://payments.example.test",
+    "alerts": [
+      {"pluginid": "10038", "alert": "Content Security Policy (CSP) Header Not Set", "riskcode": "2", "cweid": "693",
+       "desc": "No CSP header returned.", "instances": [{"uri": "https://payments.example.test/", "method": "GET"}]},
+      {"pluginid": "10010", "alert": "Cookie No HttpOnly Flag", "riskcode": "1", "cweid": "1004",
+       "desc": "Session cookie lacks HttpOnly.", "instances": [{"uri": "https://payments.example.test/login", "method": "POST"}]}
+    ]
+  }]
+}
